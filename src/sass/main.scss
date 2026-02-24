@@ -1,0 +1,540 @@
+// ═══════════════════════════════════════════════════════════
+// MAIN.SCSS - LANDING PAGE EVENTO ANIVERSÁRIO
+// ═══════════════════════════════════════════════════════════
+
+// ═══════════════════════════════════════════════════════════
+// VARIÁVEIS
+// ═══════════════════════════════════════════════════════════
+
+$primary-color: #FF6B9D;
+$secondary-color: #C44569;
+$accent-color: #FFD93D;
+$text-color: #333;
+$light-bg: #f8f9fa;
+$dark-bg: #1a1a1a;
+$white: #ffffff;
+
+$font-primary: 'Poppins', sans-serif;
+$font-size-base: 16px;
+$font-size-large: 24px;
+$font-size-xl: 48px;
+
+$spacing-xs: 8px;
+$spacing-sm: 16px;
+$spacing-md: 24px;
+$spacing-lg: 32px;
+$spacing-xl: 56px;
+
+$border-radius: 12px;
+$transition: all 0.3s ease;
+
+// ═══════════════════════════════════════════════════════════
+// RESET GLOBAL
+// ═══════════════════════════════════════════════════════════
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: $font-primary;
+    color: $text-color;
+    line-height: 1.6;
+    background-color: $white;
+}
+
+// ═══════════════════════════════════════════════════════════
+// HEADER / NAVBAR
+// ═══════════════════════════════════════════════════════════
+
+.header {
+    background: linear-gradient(135deg, $primary-color, $secondary-color);
+    padding: $spacing-md 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+
+    &__container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 $spacing-md;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    &__title {
+        color: $white;
+        font-size: $font-size-large;
+        font-weight: 800;
+    }
+
+    &__nav-list {
+        list-style: none;
+        display: flex;
+        gap: $spacing-lg;
+    }
+
+    &__nav-link {
+        color: $white;
+        text-decoration: none;
+        font-weight: 600;
+        transition: $transition;
+
+        &:hover {
+            color: $accent-color;
+            transform: translateY(-2px);
+        }
+    }
+}
+
+// ═══════════════════════════════════════════════════════════
+// HERO SECTION
+// ═══════════════════════════════════════════════════════════
+
+.hero {
+    background: linear-gradient(135deg, rgba(255, 107, 157, 0.9), rgba(196, 69, 105, 0.9)),
+                url('../images/fundo.png') center/cover no-repeat;
+    padding: $spacing-xl $spacing-md;
+    color: $white;
+
+    &__container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: $spacing-xl;
+        align-items: center;
+    }
+
+    &__content {
+        animation: fadeInLeft 1s ease-out;
+    }
+
+    &__title {
+        font-size: $font-size-xl;
+        font-weight: 800;
+        margin-bottom: $spacing-md;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    &__subtitle {
+        font-size: $font-size-large;
+        margin-bottom: $spacing-md;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    &__date {
+        font-size: $font-size-base;
+        margin-bottom: $spacing-lg;
+        font-weight: 600;
+    }
+
+    &__button {
+        background-color: $accent-color;
+        color: $dark-bg;
+        border: none;
+        padding: $spacing-sm $spacing-lg;
+        font-size: $font-size-base;
+        font-weight: 700;
+        border-radius: $border-radius;
+        cursor: pointer;
+        transition: $transition;
+
+        &:hover {
+            background-color: darken($accent-color, 10%);
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+    }
+
+    &__image {
+        animation: fadeInRight 1s ease-out;
+    }
+
+    &__img {
+        width: 100%;
+        height: auto;
+        border-radius: $border-radius;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+}
+
+// ═══════════════════════════════════════════════════════════
+// SOBRE SECTION
+// ═══════════════════════════════════════════════════════════
+
+.sobre {
+    padding: $spacing-xl $spacing-md;
+    background-color: $light-bg;
+
+    &__container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    &__title {
+        font-size: $font-size-large;
+        font-weight: 800;
+        margin-bottom: $spacing-lg;
+        text-align: center;
+        color: $primary-color;
+    }
+
+    &__content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: $spacing-lg;
+    }
+
+    &__text {
+        font-size: $font-size-base;
+        line-height: 1.8;
+        color: $text-color;
+        padding: $spacing-md;
+        background-color: $white;
+        border-radius: $border-radius;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+}
+
+// ═══════════════════════════════════════════════════════════
+// PROGRAMAÇÃO SECTION
+// ═══════════════════════════════════════════════════════════
+
+.programacao {
+    padding: $spacing-xl $spacing-md;
+
+    &__container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    &__title {
+        font-size: $font-size-large;
+        font-weight: 800;
+        margin-bottom: $spacing-lg;
+        text-align: center;
+        color: $primary-color;
+    }
+
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: $spacing-lg;
+    }
+
+    &__card {
+        background: linear-gradient(135deg, $primary-color, $secondary-color);
+        color: $white;
+        padding: $spacing-lg;
+        border-radius: $border-radius;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        transition: $transition;
+
+        &:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+    }
+
+    &__card-time {
+        font-size: 28px;
+        font-weight: 800;
+        margin-bottom: $spacing-sm;
+        color: $accent-color;
+    }
+
+    &__card-title {
+        font-size: $font-size-base;
+        font-weight: 700;
+        margin-bottom: $spacing-sm;
+    }
+
+    &__card-description {
+        font-size: 14px;
+        opacity: 0.9;
+    }
+}
+
+// ═══════════════════════════════════════════════════════════
+// LOCAL SECTION
+// ═══════════════════════════════════════════════════════════
+
+.local {
+    padding: $spacing-xl $spacing-md;
+    background-color: $light-bg;
+
+    &__container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    &__title {
+        font-size: $font-size-large;
+        font-weight: 800;
+        margin-bottom: $spacing-lg;
+        text-align: center;
+        color: $primary-color;
+    }
+
+    &__content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: $spacing-lg;
+        align-items: center;
+    }
+
+    &__info {
+        background-color: $white;
+        padding: $spacing-lg;
+        border-radius: $border-radius;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    &__subtitle {
+        font-size: $font-size-base;
+        font-weight: 700;
+        color: $primary-color;
+        margin-bottom: $spacing-sm;
+    }
+
+    &__text {
+        font-size: 14px;
+        color: $text-color;
+        margin-bottom: $spacing-sm;
+        line-height: 1.8;
+    }
+
+    &__map {
+        border-radius: $border-radius;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+}
+
+// ═══════════════════════════════════════════════════════════
+// INSCRIÇÃO SECTION
+// ═══════════════════════════════════════════════════════════
+
+.inscricao {
+    padding: $spacing-xl $spacing-md;
+    background: linear-gradient(135deg, $primary-color, $secondary-color);
+    color: $white;
+
+    &__container {
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    &__title {
+        font-size: $font-size-large;
+        font-weight: 800;
+        margin-bottom: $spacing-lg;
+        text-align: center;
+    }
+
+    &__form {
+        display: flex;
+        flex-direction: column;
+        gap: $spacing-md;
+    }
+
+    &__form-group {
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__input,
+    &__select {
+        padding: $spacing-sm;
+        border: 2px solid $white;
+        border-radius: $border-radius;
+        font-family: $font-primary;
+        font-size: $font-size-base;
+        background-color: rgba(255, 255, 255, 0.1);
+        color: $white;
+        transition: $transition;
+
+        &::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        &:focus {
+            outline: none;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-color: $accent-color;
+        }
+    }
+
+    &__select {
+        cursor: pointer;
+
+        option {
+            background-color: $dark-bg;
+            color: $white;
+        }
+    }
+
+    &__button {
+        background-color: $accent-color;
+        color: $dark-bg;
+        border: none;
+        padding: $spacing-sm $spacing-lg;
+        font-size: $font-size-base;
+        font-weight: 700;
+        border-radius: $border-radius;
+        cursor: pointer;
+        transition: $transition;
+
+        &:hover {
+            background-color: darken($accent-color, 10%);
+            transform: scale(1.02);
+        }
+    }
+}
+
+// ═══════════════════════════════════════════════════════════
+// FOOTER
+// ═══════════════════════════════════════════════════════════
+
+.footer {
+    background-color: $dark-bg;
+    color: $white;
+    padding: $spacing-lg $spacing-md;
+    text-align: center;
+
+    &__container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    &__text {
+        font-size: 14px;
+        margin-bottom: $spacing-sm;
+    }
+
+    &__contact {
+        font-size: 14px;
+        color: $accent-color;
+    }
+}
+
+// ═══════════════════════════════════════════════════════════
+// ANIMAÇÕES
+// ═══════════════════════════════════════════════════════════
+
+@keyframes fadeInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+// ═══════════════════════════════════════════════════════════
+// RESPONSIVIDADE
+// ═══════════════════════════════════════════════════════════
+
+@media screen and (max-width: 768px) {
+    .header {
+        &__container {
+            flex-direction: column;
+            gap: $spacing-md;
+        }
+
+        &__nav-list {
+            flex-direction: column;
+            gap: $spacing-sm;
+            text-align: center;
+        }
+    }
+
+    .hero {
+        &__container {
+            grid-template-columns: 1fr;
+        }
+
+        &__title {
+            font-size: 36px;
+        }
+
+        &__subtitle {
+            font-size: 18px;
+        }
+    }
+
+    .sobre__content,
+    .local__content {
+        grid-template-columns: 1fr;
+    }
+
+    .programacao__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .header {
+        &__title {
+            font-size: $font-size-base;
+        }
+
+        &__nav-list {
+            gap: $spacing-xs;
+        }
+    }
+
+    .hero {
+        padding: $spacing-lg $spacing-sm;
+
+        &__container {
+            gap: $spacing-md;
+        }
+
+        &__title {
+            font-size: 28px;
+        }
+
+        &__subtitle {
+            font-size: 16px;
+        }
+
+        &__button {
+            padding: $spacing-xs $spacing-md;
+            font-size: 14px;
+        }
+    }
+
+    .sobre,
+    .programacao,
+    .local,
+    .inscricao {
+        padding: $spacing-lg $spacing-sm;
+    }
+
+    .local__map {
+        height: 250px;
+    }
+}
